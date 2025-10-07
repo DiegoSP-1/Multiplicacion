@@ -1,17 +1,14 @@
-function saludar(){
-	console.log("Hola desde javascript")
+const numero1 = document.getElementById("numero1")
+const numero2 = document.getElementById("numero2")
+const resultado = document.getElementById("resultado")
+
+function multiplicacion(){
+	var n1 = parseFloat(numero1.value) || 0
+	var n2 = parseFloat(numero2.value) || 0
+	var multiplicacion = n1 * n2
+	console.log("la multiplicacion es: "+multiplicacion)
+	resultado.innerHTML=multiplicacion
 }
 
-const texto = document.getElementById("texto")
-texto.addEventListener("click", saludar)
-
-const formulario = document.getElementById("formulario")
-formulario.addEventListener("submit", function(event){
-	event.preventDefault()
-	const nombre = document.getElementById("nombre").value
-	const correo = document.getElementById("correo").value
-	console.log(nombre)
-	console.log(correo)
-	const respuesta = document.getElementById("respuesta")
-	respuesta.innerHTML = nombre + " " + correo
-})
+numero1.addEventListener("input", multiplicacion)
+numero2.addEventListener("input", multiplicacion)
